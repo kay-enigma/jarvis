@@ -1,0 +1,8 @@
+id,title,engine,status,serves_destination,note
+train_block,Finish the current training block,personal,in_progress,condition,"Hold the protocol; judge by the mirror not the scale"
+ship_project,Ship the portfolio project,skill,in_progress,career,"The single highest-leverage artifact right now"
+cert_one,Earn a key certification,skill,not_started,career,
+cert_two,Earn a second certification,skill,not_started,career,
+gate_book,Book the gating prerequisite,floor,not_started,runway,"Do the thing that unlocks the timeline early"
+savings_rate,Lock a recurring savings transfer,floor,not_started,runway,"Build the habit before the income"
+oss_pr,Open one PR into a known tool,skill,not_started,career,"A merged PR beats three solo projects"
