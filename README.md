@@ -1,16 +1,33 @@
-# JARVIS
+<p align="center">
+  <img src="docs/banner.svg" alt="JARVIS — pit wall // rods withdrawn" width="100%">
+</p>
 
-A personal operations dashboard you open every morning. Six tabs — a
-greeting + KPIs, peptides, body, money, the five-year plan, and a reserved
-Claude module — over a Python/FastAPI backend that owns and persists its own
-state. The pit-wall / reactor aesthetic and the "control rods withdrawn"
-metaphor are deliberate: it's a reactor you run at full power.
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white">
+  <img alt="Pydantic v2" src="https://img.shields.io/badge/pydantic-v2-E92063?logo=pydantic&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-74%20passing-36d399">
+  <img alt="Frontend" src="https://img.shields.io/badge/frontend-zero%20build%20step-ffb000">
+  <img alt="State" src="https://img.shields.io/badge/state-local%20JSON%2C%20yours-8a98a8">
+</p>
 
-It grew out of [`control_rods`](#origin-the-control-rods-pipeline) — the
-read-only, Google-Sheets-fed three-layer planner — and keeps its DNA (schema
-discipline, the floor/skill/venture/personal engine colour-coding) while
-adding the thing a daily tool needs: you edit everything *in the app*, and it
-saves itself.
+<p align="center"><b>A personal operations dashboard you open every morning.</b><br>
+Body · training · money · goals · self-study — one cockpit, styled like an F1 pit wall.</p>
+
+---
+
+Nine tabs over a Python/FastAPI backend that owns and persists its own state.
+The pit-wall / reactor aesthetic and the "control rods withdrawn" metaphor are
+deliberate: it's a reactor you run at full power — and the app's job is to
+show you, every morning, whether you actually are.
+
+![Home — greeting, proactive flags, streaks, setup score, weekly race report, KPIs](docs/screenshots/home.png)
+
+Everything above is computed, not typed: the flags, the ETA to your weight
+target, the PR callouts, the setup score, and the weekly race report all
+derive from data you log in under a minute a day.
+
+## Quick start
 
 ```
 pip install -e ".[dev]"
@@ -18,80 +35,92 @@ jarvis serve                 # dashboard at http://127.0.0.1:8000
 ```
 
 or just double-click **`start-jarvis.command`** (macOS) — it boots the server
-and opens your browser.
+and opens your browser. First run seeds editable demo data; every number in
+the screenshots below is that demo data.
 
 ---
 
-## What's in it
+## The cockpit, tab by tab
 
-**Home** — a fresh, time-aware greeting every load (re-rollable), plus KPI
-cards that link through to their tabs:
+### Home — the morning read
 
-- **Net Worth**, **Weight**, **Body Fat %** — latest value, sparkline, and a
-  direction-aware trend arrow (movement *toward* target is green whether the
-  number should go up or down).
-- **Peptides · Upcoming Doses** — the next doses across all active protocols,
-  date-sorted, with **today highlighted uniquely** (amber + a TODAY badge).
-- **Current TO-DO** — the live checklist from the No Control Rods board,
-  tickable right here, linked to the board.
-- **Money Made Online** — the hard-set `$0 / $100` milestone.
+A fresh, time-aware greeting every load (re-rollable), **proactive flags**
+(dose due today, PR just set, weight stalling, degging creeping up), streak
+chips, a 0–100 **setup score** for how yesterday matched your ideal-day
+recipe, a **weekly Race Report** debrief, and KPI cards that deep-link into
+their tabs. A **morning check-in** modal fires on the first open of each day
+— weight, protein, training, energy, sleep, deep-work hours, degging hours,
+today's focus — and feeds everything else.
 
-**Peptides** — add protocols from a fixed six-compound catalogue
-(`TB/BPC · Reta · CJC/IPA · GHK-Cu · Semax · Selank`) and nothing else; an
-off-list compound is rejected loudly. Per protocol: dose, start date, "every
-N days", and protocol length (blank = ongoing). The schedule — next dose,
-is-it-today, doses done/total, % through — is computed server-side in Python.
+### Money — live net worth, in CAD
 
-**Health & Gym** — logged weight & BF% history with trend charts, plus a
-**forecast layer**: a least-squares trend projection (dashed line + ~95%
-band), an **ETA-to-target** ("≈8 days to 160 lb"), a weekly trend rate, and
-MAD-based **anomaly flags** for off-trend readings. Daily protein target and
-an append-only reading log.
+Enter cash, debt, and stock holdings (ticker + quantity). Jarvis prices them
+**live** (Yahoo quotes + FX), converts to CAD, and computes net worth and
+**gain vs net deposits**. One click snapshots it into a logged history with a
+forecast toward your target.
 
-> A **morning check-in** fires on the first open of each day — weight,
-> protein, training, energy, sleep, **deep-work hours, degging (wasted)
-> hours**, and today's focus. A morning-weight answer also logs straight into
-> the weight series. Deep-work and degging are the "lap-time" outputs the
-> Garage studies.
+![Money — live-priced holdings, gain vs deposits, net worth history and forecast](docs/screenshots/money.png)
 
-**Workouts** — import your **Strong or Hevy** CSV export (format
-auto-detected; re-importing only adds new sessions). Jarvis derives
-training-load (tonnage) over time, **estimated-1RM strength curves** per
-most-trained lift, and weekly frequency.
+### Workouts — import, don't type
 
-**Garage** — the self-study / setup sheet. Aligns daily inputs (sleep,
-training volume, protein, training) against outputs (deep-work, degging,
-energy) and reports **which lever moves which output** (Pearson r), plus a
-**peak-day profile**: what your best output days have in common — the
-repeatable setup to chase. Unlocks after ~6 days of check-ins.
+Log in **Strong or Hevy** like you already do, export the CSV, drop it in —
+the format is auto-detected and re-imports only add new sessions. Jarvis
+derives session tonnage over time, **estimated-1RM strength curves** for your
+pinned lifts (🏆 badge when a recent set is an all-time PR), and weekly
+frequency.
 
-**Money & Resources** — native net-worth tracking, all in **CAD**: enter cash,
-debt, and stock **holdings (ticker + quantity)**; Jarvis live-prices them
-(Yahoo) and converts to CAD, computing net worth and **gain vs net deposits**.
-Snapshot it to a logged history + chart. Plus editable targets, a
-first-revenue milestone, and the three-engine strategy (Floor / Skill /
-Venture).
+![Workouts — training load, pinned lifts, e1RM strength curves with PR badges](docs/screenshots/workouts.png)
 
-**Terminal** — a command console to edit anything fast: `cash 2000`,
-`hold add TSLA 6.2156`, `networth`, `weight 164`, `target weight 160`,
-`goal add current ...`. Type `help` for the full set; ↑/↓ for history.
+### Garage — study yourself like a race car
 
-**No Control Rods** — the five-year plan as a four-section board:
+The self-study layer. Daily inputs (sleep, training volume, protein) are
+correlated against outputs (deep-work, degging, energy) — **which lever moves
+which output** (Pearson r), plus a **peak-day profile**: what your best days
+have in common, i.e. the repeatable setup. Unlocks after ~6 days of
+check-ins.
 
-| Section | Behaviour |
-|---|---|
-| L1 Destinations | pin board (pointers) |
-| L2 This Quarter | pin board (pointers) |
-| L3 Annual Recalibration | pin board (pointers) |
-| **Current Enhancements** | **checklist — tick boxes with a click sound** |
+![Garage — setup score, levers → laps correlations, peak-day profile](docs/screenshots/garage.png)
 
-Add or remove goals in any section, **drag cards between sections**, and tag
-each with an engine (click the tag to cycle). Only Current Enhancements is a
-checklist; drag a goal into it to make it tickable, drag it back to a board
-and it becomes a pointer again. The home TO-DO mirrors this section.
+### Health & Gym — the trend, not the noise
 
-**Claude** — reserved placeholder for the assistant layer (wired to the same
-state). "Further instructions pending."
+Logged weight & body-fat history with a **forecast layer**: least-squares
+trend projection with a ~95% band, **ETA-to-target** ("~25 days to 155 lb"),
+weekly trend rate, and MAD-based **anomaly flags** so a carb/water spike
+doesn't read as a stall.
+
+![Health — weight and body-fat trends with forecast, ETA and anomaly detection](docs/screenshots/health.png)
+
+### No Control Rods — the plan on one board
+
+A four-section goal board: three **pin boards** (Destinations · Annual
+Recalibration · This Quarter) and one live **checklist** (Current
+Enhancements — tick boxes, with a click sound). Drag cards between sections;
+tag each with the engine it feeds (floor / skill / venture / personal). The
+home TO-DO mirrors the checklist.
+
+![No Control Rods — four-column goal board with drag-and-drop and engine tags](docs/screenshots/rods.png)
+
+### Peptides — protocols with a computed schedule
+
+A fixed six-compound catalogue (one card each); anything off-list is rejected
+loudly. Per protocol: dose, start date, "every N days", and length (blank =
+ongoing). Next dose, is-it-today, doses done/total and % through are computed
+server-side — today's doses light up on Home.
+
+![Peptides — protocol cards with computed schedules](docs/screenshots/peptides.png)
+
+### Terminal — edit anything in one line
+
+A command console over the same API: `cash 2000`, `hold add TSLA 6.2156`,
+`networth`, `weight 164`, `target weight 160`, `goal add current ship it`.
+`help` lists everything; ↑/↓ walk history.
+
+![Terminal — command console](docs/screenshots/terminal.png)
+
+### Claude — reserved
+
+Placeholder for the assistant layer, wired to the same state. Further
+instructions pending.
 
 ---
 
@@ -101,13 +130,16 @@ state). "Further instructions pending."
 jarvis/
   schema.py        Pydantic models — the contract for the whole state document
   store.py         JSON store: load → seed-on-first-run; atomic, re-validated writes
-  seed.py          first-run data, populated from your real context
+  seed.py          first-run demo data — replace with your own in-app
   peptides.py      schedule maths (derived, never stored — can't drift)
   forecast.py      time-series: linear trend, ETA-to-target, MAD anomaly flags
   workouts.py      Strong/Hevy CSV import + tonnage / e1RM strength analytics
   study.py         self-study: input↔output correlations + peak-day profile
   prices.py        live quotes + FX (Yahoo), cached
   portfolio.py     holdings → net worth in CAD, gain vs deposits
+  streaks.py       habit streaks + weekly adherence
+  flags.py         proactive pit-wall callouts for Home
+  report.py        the weekly Race Report debrief
   checkin.py       daily check-in questions
   greetings.py     the greeting pool + picker
   dashboard.py     pure functions → the home KPI bundle (trend logic lives here)
@@ -124,8 +156,9 @@ Design decisions worth knowing:
   `load → mutate → re-validate → atomic save`, so a bad edit raises *before*
   it can touch the file, and a crash mid-write can't corrupt it.
 - **Logic in Python, JS as a thin renderer.** Peptide schedules, trend
-  direction, and KPI assembly are computed and tested server-side; the
-  frontend mostly draws. Charts are hand-rolled SVG — no CDN, works offline.
+  direction, correlations, and KPI assembly are computed and tested
+  server-side; the frontend mostly draws. Charts are hand-rolled SVG — no
+  CDN, works offline.
 - **Closed vocabularies fail loudly.** The peptide catalogue and the engine
   set are enums; a typo is a clean `400` with the valid options, not a silent
   broken card.
@@ -165,3 +198,7 @@ that pulls from a Google Sheet (or local CSV / JSON snapshot) behind a clean
 It still runs (`control-rods serve`) and still tells the "I can architect a
 data pipeline, not just script" story. Jarvis is what it becomes when the
 Sheet moves *into* the app and the plan becomes one tab of a daily cockpit.
+
+---
+
+<p align="center"><sub>All screenshots show generated demo data, not a real person's numbers.</sub></p>

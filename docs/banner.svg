@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="230" viewBox="0 0 1280 230" role="img" aria-label="JARVIS — pit wall // rods withdrawn">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="0.55" stop-color="#0d1219"/>
+      <stop offset="1" stop-color="#0b0f14"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb000" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffb000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffb000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tele" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb000" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffb000" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="230" fill="url(#bg)"/>
+
+  <!-- faint grid -->
+  <g stroke="#233040" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="57" x2="1280" y2="57"/>
+    <line x1="0" y1="115" x2="1280" y2="115"/>
+    <line x1="0" y1="172" x2="1280" y2="172"/>
+  </g>
+
+  <!-- telemetry trace: a descending "cut" line -->
+  <polyline fill="none" stroke="url(#tele)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+    points="40,88 130,96 220,84 310,104 400,98 490,118 580,110 670,128 760,122 850,140 940,134 1030,150 1120,146 1240,160"/>
+  <circle cx="1240" cy="160" r="5" fill="#ffb000"/>
+  <line x1="40" y1="160" x2="1240" y2="160" stroke="#5a6776" stroke-width="1" stroke-dasharray="5 6" opacity="0.5"/>
+
+  <!-- wordmark -->
+  <text x="72" y="132" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900"
+        font-size="88" letter-spacing="10" fill="#e6edf3">
+    <tspan fill="#ffb000">J</tspan>ARVIS
+  </text>
+  <text x="78" y="168" font-family="Menlo, Consolas, monospace" font-size="15" letter-spacing="6" fill="#8a98a8">
+    PIT WALL // RODS WITHDRAWN
+  </text>
+
+  <!-- status chip -->
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="2">
+    <circle cx="1096" cy="52" r="5" fill="#36d399"/>
+    <text x="1110" y="57" fill="#8a98a8">REACTOR ONLINE</text>
+  </g>
+
+  <rect x="0" y="226" width="1280" height="4" fill="url(#glow)"/>
+</svg>

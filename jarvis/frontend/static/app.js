@@ -211,8 +211,12 @@ function trendChip(delta, good, unit) {
 /* ========================================================================== */
 /*  TABS                                                                       */
 /* ========================================================================== */
+const TABS = ["home", "peptides", "health", "workouts", "money", "rods", "garage", "terminal", "claude"];
+
 function switchTab(name) {
   CURRENT = name;
+  // deep-linkable tabs: /#money opens straight on Money
+  if (history.replaceState) history.replaceState(null, "", name === "home" ? "#" : "#" + name);
   $$(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
   $$(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
   renderTab(name);
@@ -1012,9 +1016,27 @@ let TERM_LOG = [];
 let TERM_HIST = [];
 let TERM_IDX = -1;
 
+const TERM_HELP_LINES = [
+  "commands:",
+  "  cash <n> · debt <n> · deposits <n>        set money (CAD)",
+  "  hold add <TICKER> <qty> [price]           add/update a holding",
+  "  hold rm <TICKER> · hold list              remove / list holdings",
+  "  networth                                  log net worth to the chart",
+  "  prices                                    refresh live prices",
+  "  weight <n> · bf <n>                       log a body reading today",
+  "  target <weight|bf|networth> <n>           set a metric target",
+  "  protein <g> · online <cur> [target]       set targets",
+  "  callsign <name>                           rename the operator",
+  "  goal add <current|layer1|layer2|layer3> <text>",
+  "  clear · help",
+];
+
 function renderTerminal() {
-  const out = TERM_LOG.map(l => `<div class="term-line ${l.cls || ""}">${esc(l.text)}</div>`).join("")
-    || '<div class="term-line term-dim">JARVIS console online. Type \'help\' for commands.</div>';
+  if (!TERM_LOG.length) {
+    TERM_LOG.push({ text: "JARVIS console online.", cls: "term-dim" });
+    TERM_HELP_LINES.forEach(t => TERM_LOG.push({ text: t, cls: "term-dim" }));
+  }
+  const out = TERM_LOG.map(l => `<div class="term-line ${l.cls || ""}">${esc(l.text)}</div>`).join("");
   $("#tab-terminal").innerHTML = `
     <div class="eyebrow"><span class="idx">07</span> Terminal <span class="rule"></span>
       <span class="meta">type 'help' · edit anything</span></div>
@@ -1049,20 +1071,7 @@ async function termPatch(body) {
 function termNum(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
 
 function termHelp() {
-  [
-    "commands:",
-    "  cash <n> · debt <n> · deposits <n>        set money (CAD)",
-    "  hold add <TICKER> <qty> [price]           add/update a holding",
-    "  hold rm <TICKER> · hold list              remove / list holdings",
-    "  networth                                  log net worth to the chart",
-    "  prices                                    refresh live prices",
-    "  weight <n> · bf <n>                       log a body reading today",
-    "  target <weight|bf|networth> <n>           set a metric target",
-    "  protein <g> · online <cur> [target]       set targets",
-    "  callsign <name>                           rename the operator",
-    "  goal add <current|layer1|layer2|layer3> <text>",
-    "  clear · help",
-  ].forEach(l => termPrint(l, "term-dim"));
+  TERM_HELP_LINES.forEach(l => termPrint(l, "term-dim"));
 }
 
 async function runCommand(line) {
@@ -1372,7 +1381,8 @@ async function boot() {
     const [state, catalog] = await Promise.all([api("/api/state"), api("/api/peptide-catalog")]);
     STATE = state; CATALOG = catalog;
     setStatus(true, "reactor online");
-    switchTab("home");
+    const want = (location.hash || "").slice(1);
+    switchTab(TABS.includes(want) ? want : "home");
   } catch (e) {
     setStatus(false, "offline");
     $("#tab-home").innerHTML = `<div class="err">Could not reach the Jarvis API: ${esc(e.message)}. Is the server running?</div>`;
